@@ -17,10 +17,10 @@ except ImportError:
 
 ROOT = Path(__file__).parent.parent.parent
 TARGET = ROOT / "dbt_project" / "target"
-MANIFEST = TARGET / "manifest.parquet"
+NODES = TARGET / "metadata" / "parse" / "nodes" / "v1_0.parquet"
 
-if not MANIFEST.exists():
-    print(f"Manifest not found at {MANIFEST}")
+if not NODES.exists():
+    print(f"Nodes parquet not found at {NODES}")
     print("Run 'make parse-v2' first to generate v2 Parquet artifacts.")
     sys.exit(1)
 
@@ -28,18 +28,20 @@ con = duckdb.connect()
 
 print("=== dbt v2 Parquet Artifacts ===\n")
 
-print("Files in target/:")
-for f in sorted(TARGET.iterdir()):
+print("Files in target/metadata/parse/:")
+for f in sorted((TARGET / "metadata" / "parse").rglob("*.parquet")):
     size_kb = f.stat().st_size / 1024
-    print(f"  {f.name:<30} {size_kb:>8.1f} KB")
+    rel = f.relative_to(TARGET)
+    print(f"  {str(rel):<50} {size_kb:>8.1f} KB")
 
-print("\n=== Models in manifest ===")
+print("\n=== Models in nodes parquet ===")
 con.sql(f"""
     select
         name,
         resource_type,
-        json_extract_string(config, '$.materialized') as materialization
-    from read_parquet('{MANIFEST}')
+        materialization,
+        schema
+    from read_parquet('{NODES}')
     where resource_type = 'model'
     order by name
 """).show()
@@ -48,9 +50,11 @@ con.sql(f"""
 v1_manifest = TARGET / "manifest.json"
 if v1_manifest.exists():
     v1_size = v1_manifest.stat().st_size / 1024
-    v2_size = MANIFEST.stat().st_size / 1024
-    ratio = v1_size / v2_size
+    v2_nodes_size = sum(
+        f.stat().st_size for f in (TARGET / "metadata" / "parse").rglob("*.parquet")
+    ) / 1024
+    ratio = v1_size / v2_nodes_size
     print(f"\n=== Artifact size comparison ===")
     print(f"  manifest.json   (v1): {v1_size:>8.1f} KB")
-    print(f"  manifest.parquet (v2): {v2_size:>8.1f} KB")
+    print(f"  metadata/*.parquet (v2): {v2_nodes_size:>8.1f} KB")
     print(f"  Parquet is {ratio:.1f}x smaller")

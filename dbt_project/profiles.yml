@@ -1,12 +1,21 @@
 dbt_comparison:
-  target: dev
+  target: v1
   outputs:
-    dev:
+    v1:
       type: snowflake
       threads: 16
-      authenticator: externalbrowser
-      account: DATAROOTS-SNOWFLAKE_ML
+      account: DATAROOTS-SNOWFLAKE-ML
       user: CORENTIN_DR
+      password: "{{ env_var('DBT_SNOWFLAKE_PASSWORD') }}"
       database: BLECKMANN
       warehouse: DEMO_AND_TESTING
-      schema: initiative
+      schema: initiative_v1
+    v2:
+      type: snowflake
+      threads: 16
+      account: DATAROOTS-SNOWFLAKE-ML
+      user: CORENTIN_DR
+      password: "{{ env_var('DBT_SNOWFLAKE_PASSWORD') }}"
+      database: BLECKMANN
+      warehouse: DEMO_AND_TESTING
+      schema: initiative_v2

@@ -28,14 +28,21 @@ account.
 
 | Setting | Value |
 |---|---|
-| Account | `DATAROOTS-SNOWFLAKE_ML` |
+| Account | `DATAROOTS-SNOWFLAKE-ML` |
 | User | `CORENTIN_DR` |
-| Auth | `externalbrowser` (SSO) |
+| Auth | Password via `DBT_SNOWFLAKE_PASSWORD` env var |
 | Database | `BLECKMANN` |
-| Warehouse | `TRANSFORM` |
-| Schema | `initiative` |
+| Warehouse | `DEMO_AND_TESTING` |
+| Schema (v1 target) | `initiative_v1` |
+| Schema (v2 target) | `initiative_v2` |
 
-When dbt runs, it will open a browser window to complete SSO authentication. No password or `.env` file is needed.
+Export the password before running any dbt command:
+
+```bash
+export DBT_SNOWFLAKE_PASSWORD=<your-password>
+```
+
+The profile defines two named targets (`v1` and `v2`); all Makefile commands pass `--target v1` or `--target v2` automatically.
 
 ### 3. Install both environments
 
@@ -86,11 +93,12 @@ See [`features/01_parsing_speed/README.md`](features/01_parsing_speed/README.md)
 
 ### 02 — Parquet artifacts
 
-v2 writes `target/manifest.parquet` instead of `target/manifest.json`.
+v2 writes structured Parquet files under `target/metadata/` instead of a single `manifest.json`.
+Query them directly with DuckDB — no JSON parsing needed.
 
 ```bash
 make parse-v2
-python features/02_parquet_artifacts/query_artifacts.py
+envs/v2/.venv/bin/python features/02_parquet_artifacts/query_artifacts.py
 ```
 
 See [`features/02_parquet_artifacts/README.md`](features/02_parquet_artifacts/README.md).
@@ -103,18 +111,6 @@ make demo-stricter-parsing-v2   # parse fails immediately
 ```
 
 See [`features/03_stricter_parsing/README.md`](features/03_stricter_parsing/README.md).
-
-### 04 — CLI flag changes
-
-Key breaking changes: `--models` → `--select`, `--resource-type` → `--resource-types`,
-`--partial-parse`/`--no-partial-parse` removed.
-
-```bash
-make run-select-v1 SELECT="fct_orders"    # uses --models
-make run-select-v2 SELECT="fct_orders"    # uses --select
-```
-
-See [`features/04_cli_changes/README.md`](features/04_cli_changes/README.md).
 
 ---
 
@@ -141,11 +137,9 @@ BLECKMANN.initiative_seeds (8 seed tables)
 |---|---|---|
 | Parsing engine | Python | Rust (Fusion) |
 | Parse speed (large projects) | baseline | up to 30x faster |
-| Artifacts format | JSON | Parquet |
+| Artifacts format | `target/manifest.json` | `target/metadata/*.parquet` |
 | Error detection | at compile time | at parse time |
-| `--models` flag | supported | **removed** (use `--select`) |
-| `--partial-parse` flag | optional | removed (always on) |
+| `--models` / `-m` aliases | supported | **removed** (use `--select`) |
+| `--partial-parse` flag | opt-in | always on, no flag needed |
 | YAML anchors | anywhere | under `anchors:` key only |
-| `config.get()` for meta | works | use `config.meta_get()` |
-| Relation printing | sometimes `None` | always full qualified name |
 | Duplicate docs blocks | silent dedup | **error** |

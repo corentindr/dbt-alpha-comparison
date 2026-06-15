@@ -15,7 +15,28 @@
       "Bash(envs/v1/.venv/bin/dbt --version)",
       "Bash(envs/v2/.venv/bin/dbt --version)",
       "Bash(envs/v1/.venv/bin/dbt parse *)",
-      "Bash(envs/v2/.venv/bin/dbt parse *)"
+      "Bash(envs/v2/.venv/bin/dbt parse *)",
+      "Bash(envs/v1/bin/dbt debug *)",
+      "Bash(envs/v2/bin/dbt debug *)",
+      "Bash(envs/v1/.venv/bin/dbt debug *)",
+      "Bash(envs/v2/.venv/bin/dbt debug *)",
+      "Bash(envs/v2/.venv/bin/pip show *)",
+      "Bash(envs/v2/.venv/bin/pip list *)",
+      "Bash(make debug-v1 *)",
+      "Bash(make debug-v2 *)",
+      "Bash(envs/v1/.venv/bin/python -c \"import snowflake.connector; print\\(snowflake.connector.__version__\\)\")",
+      "Bash(envs/v2/.venv/bin/python -c \"import snowflake.connector; print\\(snowflake.connector.__version__\\)\")",
+      "Bash(python3 -c ' *)",
+      "Bash(envs/v2/.venv/bin/dbt --debug debug --project-dir dbt_project --profiles-dir dbt_project)",
+      "Bash(envs/v1/.venv/bin/dbt --debug debug --project-dir dbt_project --profiles-dir dbt_project)",
+      "Bash(pip show *)",
+      "Bash(xargs -I{} sh -c 'cat {}/RECORD 2>/dev/null')",
+      "Bash(envs/v2/.venv/bin/python -c ' *)",
+      "Bash(envs/v2/.venv/bin/python features/02_parquet_artifacts/query_artifacts.py)",
+      "Bash(envs/v1/.venv/bin/dbt run *)",
+      "Bash(envs/v2/.venv/bin/dbt run *)",
+      "Bash(envs/v1/.venv/bin/dbt ls *)",
+      "Bash(envs/v2/.venv/bin/dbt ls *)"
     ]
   }
 }

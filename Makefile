@@ -70,24 +70,28 @@ setup-v2:
 debug-v1:
 	$(V1_DBT) debug \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v1
 
 debug-v2:
 	$(V2_DBT) debug \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v2
 
 # ── Seeds ────────────────────────────────────────────────────────────────────
 
 seed-v1:
 	$(V1_DBT) seed \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v1
 
 seed-v2:
 	$(V2_DBT) seed \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v2
 
 # ── Parse ────────────────────────────────────────────────────────────────────
 
@@ -95,47 +99,56 @@ parse-v1:
 	$(V1_DBT) parse \
 		--project-dir $(DBT_PROJECT) \
 		--profiles-dir $(DBT_PROJECT) \
+		--target v1 \
 		--no-partial-parse
 
 parse-v2:
 	$(V2_DBT) parse \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v2 \
+		--write-metadata
 
 # ── Compile ──────────────────────────────────────────────────────────────────
 
 compile-v1:
 	$(V1_DBT) compile \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v1
 
 compile-v2:
 	$(V2_DBT) compile \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v2
 
 # ── Run ──────────────────────────────────────────────────────────────────────
 
 run-v1:
 	$(V1_DBT) run \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v1
 
 run-v2:
 	$(V2_DBT) run \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v2
 
 run-select-v1:
 	$(V1_DBT) run \
 		--project-dir $(DBT_PROJECT) \
 		--profiles-dir $(DBT_PROJECT) \
+		--target v1 \
 		--models $(SELECT)
 
 run-select-v2:
 	$(V2_DBT) run \
 		--project-dir $(DBT_PROJECT) \
 		--profiles-dir $(DBT_PROJECT) \
+		--target v2 \
 		--select $(SELECT)
 
 # ── Test ─────────────────────────────────────────────────────────────────────
@@ -143,12 +156,14 @@ run-select-v2:
 test-v1:
 	$(V1_DBT) test \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v1
 
 test-v2:
 	$(V2_DBT) test \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v2
 
 # ── Benchmark ────────────────────────────────────────────────────────────────
 
@@ -170,12 +185,14 @@ demo-stricter-parsing-v1:
 	-$(V1_DBT) parse \
 		--project-dir $(DBT_PROJECT) \
 		--profiles-dir $(DBT_PROJECT) \
+		--target v1 \
 		--no-partial-parse
 	@echo ""
 	@echo "Running dbt compile with v1 (expect: ERROR - macro not found)"
 	-$(V1_DBT) compile \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v1
 	@echo ""
 	@echo "Cleaning up..."
 	rm $(DBT_PROJECT)/models/staging/bad_macro_example.sql
@@ -187,7 +204,8 @@ demo-stricter-parsing-v2:
 	@echo "Running dbt parse with v2 (expect: IMMEDIATE ERROR)"
 	-$(V2_DBT) parse \
 		--project-dir $(DBT_PROJECT) \
-		--profiles-dir $(DBT_PROJECT)
+		--profiles-dir $(DBT_PROJECT) \
+		--target v2
 	@echo ""
 	@echo "Cleaning up..."
 	rm $(DBT_PROJECT)/models/staging/bad_macro_example.sql
