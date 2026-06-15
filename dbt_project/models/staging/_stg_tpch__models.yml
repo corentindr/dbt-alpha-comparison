@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: stg_tpch__customers
+    description: Customers from the TPC-H benchmark, with renamed columns.
+    columns:
+      - name: customer_key
+        description: Primary key.
+        tests:
+          - unique
+          - not_null
+      - name: market_segment
+        tests:
+          # v2: arguments must be wrapped under 'arguments:' key.
+          # v1: top-level 'values' also works but triggers a deprecation warning.
+          - accepted_values:
+              arguments:
+                values: [BUILDING, AUTOMOBILE, MACHINERY, HOUSEHOLD, FURNITURE]
+
+  - name: stg_tpch__orders
+    description: Customer orders with decoded status codes.
+    columns:
+      - name: order_key
+        tests:
+          - unique
+          - not_null
+      - name: customer_key
+        tests:
+          - not_null
+      - name: status_code
+        tests:
+          - accepted_values:
+              arguments:
+                values: [O, F, P]
+
+  - name: stg_tpch__lineitems
+    description: Individual line items within orders, with pre-computed net and gross prices.
+    columns:
+      - name: order_key
+        tests:
+          - not_null
+      - name: line_number
+        tests:
+          - not_null
+
+  - name: stg_tpch__parts
+    description: Parts catalog.
+    columns:
+      - name: part_key
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_tpch__part_suppliers
+    description: Junction table linking parts to the suppliers that carry them.
+    columns:
+      - name: part_key
+        tests:
+          - not_null
+      - name: supplier_key
+        tests:
+          - not_null
+
+  - name: stg_tpch__suppliers
+    description: Supplier master data.
+    columns:
+      - name: supplier_key
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_tpch__nations
+    description: Nation reference table.
+    columns:
+      - name: nation_key
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_tpch__regions
+    description: Region reference table (5 global regions).
+    columns:
+      - name: region_key
+        tests:
+          - unique
+          - not_null

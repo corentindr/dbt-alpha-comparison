@@ -1,0 +1,74 @@
+version: 2
+
+seeds:
+  - name: tpch_region
+    description: TPC-H region reference table (5 global regions).
+    config:
+      column_types:
+        r_regionkey: integer
+
+  - name: tpch_nation
+    description: TPC-H nation reference table (10 nations, subset of the standard 25).
+    config:
+      column_types:
+        n_nationkey: integer
+        n_regionkey: integer
+
+  - name: tpch_supplier
+    description: TPC-H supplier master data (5 suppliers).
+    config:
+      column_types:
+        s_suppkey: integer
+        s_nationkey: integer
+        s_acctbal: float
+
+  - name: tpch_customer
+    description: TPC-H customer master data (10 customers).
+    config:
+      column_types:
+        c_custkey: integer
+        c_nationkey: integer
+        c_acctbal: float
+
+  - name: tpch_part
+    description: TPC-H parts catalog (10 parts).
+    config:
+      column_types:
+        p_partkey: integer
+        p_size: integer
+        p_retailprice: float
+
+  - name: tpch_partsupp
+    description: TPC-H parts-supplier junction table (15 rows, ~1.5 suppliers per part).
+    config:
+      column_types:
+        ps_partkey: integer
+        ps_suppkey: integer
+        ps_availqty: integer
+        ps_supplycost: float
+
+  - name: tpch_orders
+    description: TPC-H orders (15 orders across 10 customers, mix of O/F/P statuses).
+    config:
+      column_types:
+        o_orderkey: integer
+        o_custkey: integer
+        o_totalprice: float
+        o_orderdate: date
+        o_shippriority: integer
+
+  - name: tpch_lineitem
+    description: TPC-H line items (30 rows, 2 per order).
+    config:
+      column_types:
+        l_orderkey: integer
+        l_partkey: integer
+        l_suppkey: integer
+        l_linenumber: integer
+        l_quantity: float
+        l_extendedprice: float
+        l_discount: float
+        l_tax: float
+        l_shipdate: date
+        l_commitdate: date
+        l_receiptdate: date

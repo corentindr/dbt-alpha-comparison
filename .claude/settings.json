@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:pypi.org)",
+      "WebFetch(domain:github.com)",
+      "Bash(mkdir -p /Users/corentindero/Documents/bench/dbt-alpha-comparison/envs/v1)",
+      "Bash(mkdir -p /Users/corentindero/Documents/bench/dbt-alpha-comparison/envs/v2)",
+      "Bash(mkdir -p /Users/corentindero/Documents/bench/dbt-alpha-comparison/dbt_project/models/staging)",
+      "Bash(mkdir -p /Users/corentindero/Documents/bench/dbt-alpha-comparison/dbt_project/models/intermediate)",
+      "Bash(mkdir -p /Users/corentindero/Documents/bench/dbt-alpha-comparison/dbt_project/models/marts)",
+      "Bash(uv --version)",
+      "Bash(uv sync *)",
+      "Bash(uv pip *)",
+      "Bash(envs/v1/.venv/bin/dbt --version)",
+      "Bash(envs/v2/.venv/bin/dbt --version)",
+      "Bash(envs/v1/.venv/bin/dbt parse *)",
+      "Bash(envs/v2/.venv/bin/dbt parse *)"
+    ]
+  }
+}

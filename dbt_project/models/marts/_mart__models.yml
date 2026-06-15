@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer dimension with geographic enrichment.
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_suppliers
+    description: Supplier dimension with geographic enrichment.
+    columns:
+      - name: supplier_key
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_parts
+    description: Parts dimension.
+    columns:
+      - name: part_key
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: Orders fact table with line-item rollups and shipping metrics.
+    columns:
+      - name: order_key
+        tests:
+          - unique
+          - not_null
+
+  - name: agg_orders_by_customer
+    description: Pre-aggregated revenue and order counts per customer.
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null

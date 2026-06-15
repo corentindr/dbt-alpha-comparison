@@ -1,0 +1,25 @@
+# Python environments
+.venv/
+envs/*/.venv/
+
+# uv lockfiles (commit if you want reproducible builds, ignore if not)
+# uv.lock
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# Credentials
+dbt_project/.env
+*.env
+
+# Benchmark results (keep the .gitkeep, ignore actual results)
+benchmarks/results/*.json
+benchmarks/results/*.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store

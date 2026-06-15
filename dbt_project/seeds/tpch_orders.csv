@@ -1,0 +1,16 @@
+o_orderkey,o_custkey,o_orderstatus,o_totalprice,o_orderdate,o_orderpriority,o_clerk,o_shippriority,o_comment
+1,1,O,173665.47,1996-01-02,5-LOW,Clerk#000000951,0,nstructions sleep furiously among the ironic deposits
+2,1,O,46929.18,1996-12-01,1-URGENT,Clerk#000000880,0,foxes. pending accounts at the pending deposits lurk
+3,1,F,193846.25,1993-10-14,5-LOW,Clerk#000000955,0,sly final accounts boost. carefully regular ideas cajole
+4,2,O,32151.78,1995-10-11,5-LOW,Clerk#000000124,0,sits. slyly regular warthogs cajole. regular warth
+5,3,F,144659.20,1994-07-30,5-LOW,Clerk#000000925,0,quickly even grouches. deposits nag theodolites.
+6,3,F,49375.61,1992-02-21,4-NOT SPECIFIED,Clerk#000000058,0,ggle. special requests are slyly final
+7,4,O,252004.18,1996-01-10,2-HIGH,Clerk#000000470,0,ly special requests are slyly about the final
+8,4,O,208660.75,1995-10-11,3-MEDIUM,Clerk#000000823,0,requests. final wafers. foxes sleep quickly
+9,5,F,4222.11,1991-09-20,4-NOT SPECIFIED,Clerk#000000861,0,affix packages. slyly regular requests haggle
+10,5,F,83855.24,1994-02-24,4-NOT SPECIFIED,Clerk#000000616,0,jolt along the quick deposits. regular accounts
+11,6,O,11178.44,1997-08-08,4-NOT SPECIFIED,Clerk#000000261,0,regular final requests. ironic ideas are carefully
+12,7,F,87819.81,1993-09-15,1-URGENT,Clerk#000000486,0,o slyly express requests at the accounts. regular
+13,8,P,126065.01,1998-03-03,5-LOW,Clerk#000000418,0,ing courts above the regular packages sleep quickly
+14,9,O,39335.39,1994-05-01,3-MEDIUM,Clerk#000000460,0,ore blithely unusual requests nag quickly pending
+15,10,F,117541.01,1993-06-25,1-URGENT,Clerk#000000240,0,accounts at the regular accounts are slyly final

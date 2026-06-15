@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_orders_with_items
+    description: Orders enriched with aggregated line-item metrics.
+
+  - name: int_orders_with_customers
+    description: Orders with customer details joined in.
+
+  - name: int_parts_with_suppliers
+    description: Parts with all available suppliers and supply costs.
+
+  - name: int_suppliers_with_nations
+    description: Suppliers enriched with their nation and region.
+
+  - name: int_nations_with_regions
+    description: Nations joined to their parent region.

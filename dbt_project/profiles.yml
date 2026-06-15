@@ -1,0 +1,12 @@
+dbt_comparison:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      threads: 16
+      authenticator: externalbrowser
+      account: DATAROOTS-SNOWFLAKE_ML
+      user: CORENTIN_DR
+      database: BLECKMANN
+      warehouse: DEMO_AND_TESTING
+      schema: initiative

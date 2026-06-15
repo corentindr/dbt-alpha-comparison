@@ -1,0 +1,4 @@
+# Sources are not used in this project.
+# Raw TPC-H data is loaded via dbt seeds (see seeds/ directory).
+# Staging models reference seeds directly with {{ ref('tpch_*') }}.
+version: 2
